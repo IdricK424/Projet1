@@ -1,10 +1,9 @@
 import argparse
 import datetime
-import requests
 import json
+import requests
 
 def analyser_commande():
-   
     parser = argparse.ArgumentParser(description='Extraction de valeurs historiques '
                                      'pour un ou plusieurs symboles boursiers.')
     parser.add_argument('symbole', nargs='+',
@@ -21,7 +20,7 @@ def analyser_commande():
     return parser.parse_args()
 
 def produire_historique(symboles, début, fin, valeur_d):
-    url = f'https://pax.ulaval.ca/action/{symbole}/historique/'
+    url = f'https://pax.ulaval.ca/action/{symboles}/historique/'
     params = {
         'début': début,
         'fin': fin,
@@ -49,3 +48,4 @@ if __name__ == '__main__':
             date_f = datetime.date.today()
         print(f'titre={symbole}: valeur={args.valeur}, début={repr(date_d)}, fin={repr(date_f)}')
         print(produire_historique(symbole, date_d, date_f, args.valeur))
+        
