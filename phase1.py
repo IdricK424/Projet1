@@ -5,7 +5,8 @@ import json
 
 def analyser_commande():
    
-    parser = argparse.ArgumentParser(description="Extraction de valeurs historiques pour un ou plusieurs symboles boursiers.",                                    )
+    parser = argparse.ArgumentParser(description='Extraction de valeurs historiques '
+                                     'pour un ou plusieurs symboles boursiers.')
     parser.add_argument('symbole', nargs='+',
                          help="Nom d'un symbole boursier")
     parser.add_argument('-d', '--début',
@@ -19,26 +20,24 @@ def analyser_commande():
                         type=str, help='La valeur désirée (par défaut: fermeture)')   
     return parser.parse_args()
 
-def produire_historique(symbole, date_d, date_f, valeur_d):
+def produire_historique(symboles, début, fin, valeur_d):
     url = f'https://pax.ulaval.ca/action/{symbole}/historique/'
     params = {
-        'début': date_d,
-        'fin': date_f,
+        'début': début,
+        'fin': fin,
     }
     reponse = requests.get(url=url, params=params)
-   
     if reponse.status_code == 200:
         data = json.loads(reponse.text)
         historique = data.get('historique', {})
-        valeur = [(datetime.date.fromisoformat(date), values[valeur_d]) for date, values in historique.items()]
+        valeur = [(datetime.date.fromisoformat(date), values[valeur_d])
+                for date, values in historique.items()]
         return sorted(valeur)
-    else:
-        print(f'Erreur lors de la récuparation des données pour {symbole}: {reponse.text}')
-        return []
+    print(f'Erreur lors de la récuparation des données pour {symboles}: {reponse.text}')
+    return []
     
 if __name__ == '__main__':
     args = analyser_commande()
-
     for symbole in args.symbole:
         if args.début:
             date_d = args.début
