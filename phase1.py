@@ -4,8 +4,8 @@ import datetime
 import json
 import requests
 
-"""Générer un interpréteur de commande."""
 def analyser_commande():
+    """Générer un interpréteur de commande."""
     parser = argparse.ArgumentParser(description='Extraction de valeurs historiques '
                                      'pour un ou plusieurs symboles boursiers.')
     parser.add_argument('symbole', nargs='+',
@@ -21,8 +21,8 @@ def analyser_commande():
                         type=str, help='La valeur désirée (par défaut: fermeture)')
     return parser.parse_args()
 
-"""Retourne un tuple (date, valeur) correspondant à l'historique demandé"""
 def produire_historique(symboles, début, fin, valeur_d):
+    """Retourne un tuple (date, valeur) correspondant à l'historique demandé"""
     url = f'https://pax.ulaval.ca/action/{symboles}/historique/'
     params = {
         'début': début,
