@@ -1,8 +1,10 @@
+"""Module permettant de generer l'historique de symboles boursiers"""
 import argparse
 import datetime
 import json
 import requests
 
+"""Générer un interpréteur de commande."""
 def analyser_commande():
     parser = argparse.ArgumentParser(description='Extraction de valeurs historiques '
                                      'pour un ou plusieurs symboles boursiers.')
@@ -13,12 +15,13 @@ def analyser_commande():
                         help="Date recherchée la plus ancienne (format: AAAA-MM-JJ)")
     parser.add_argument('-f', '--fin',
                         type=datetime.date.fromisoformat,
-                        help="Date recherchée la plus récente (format: AAAA-MM-JJ)")  
+                        help="Date recherchée la plus récente (format: AAAA-MM-JJ)")
     parser.add_argument('-v', '--valeur', choices= ['fermeture','ouverture','min','max','volume'],
                         default='fermeture',
-                        type=str, help='La valeur désirée (par défaut: fermeture)')   
+                        type=str, help='La valeur désirée (par défaut: fermeture)')
     return parser.parse_args()
 
+"""Retourne un tuple (date, valeur) correspondant à l'historique demandé"""
 def produire_historique(symboles, début, fin, valeur_d):
     url = f'https://pax.ulaval.ca/action/{symboles}/historique/'
     params = {
@@ -34,7 +37,7 @@ def produire_historique(symboles, début, fin, valeur_d):
         return sorted(valeur)
     print(f'Erreur lors de la récuparation des données pour {symboles}: {reponse.text}')
     return []
-    
+
 if __name__ == '__main__':
     args = analyser_commande()
     for symbole in args.symbole:
@@ -48,4 +51,3 @@ if __name__ == '__main__':
             date_f = datetime.date.today()
         print(f'titre={symbole}: valeur={args.valeur}, début={repr(date_d)}, fin={repr(date_f)}')
         print(produire_historique(symbole, date_d, date_f, args.valeur))
-        
