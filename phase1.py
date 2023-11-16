@@ -7,7 +7,7 @@ def analyser_commande():
 
     
     parser = argparse.ArgumentParser(description="Extraction de valeurs historiques pour un ou plusieurs symboles boursiers.",                                    )
-    parser.add_argument('symbole', narg='+',
+    parser.add_argument('symboles', narg='+',metavar='symboles',
                          help="Nom d'un symbole boursier")
     parser.add_argument('-d', '--debut',
                         type=datetime.date.fromisoformat,
@@ -21,11 +21,6 @@ def analyser_commande():
     return parser.parse_args()
 
 def produire_historique(symbole, date_d, date_f, type):
-    debut=datetime.date(year = 2019, month = 2, day = 18)
-    fin=datetime.date(2019, 2, 24)
-    print(debut)
-    print(f"fin=datetime.date({debut.year}, {debut.month}, {debut.day})")
-   
     url = f'https://pax.ulaval.ca/action/{symbole}/historique/'
     params = {
         'début': date_d,
@@ -45,6 +40,17 @@ def produire_historique(symbole, date_d, date_f, type):
 if __name__ == '__main__':
     args = analyser_commande()
 
-    #for symbole in args.
+    for symbole in args.symboles:
+        if args.debut:
+            date_d = args.debut
+        else:
+            date_d = args.fin
+        if args.fin:
+            date_f = args.fin
+        else:
+            date_f = str(datetime.date.today())
+    
+        historique = produire_historique(symbole, date_d, date_f, args.valeur)
+        
 
    
